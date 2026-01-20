@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Chating...................with <%= username %></h1>
+    <br />
+    <input type="text" name="" id="chatBox" />
+    <input type="submit" value="send" id="send" />
+    <ul id="msgList"></ul>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      console.log("Welcome to js guysssssssss");
+      const socket = io();
+
+      // let btn = document.getElementById("btn");
+      // btn.addEventListener("click", () => {
+      //   socket.emit("from_client", () => {
+      //     console.log("I am from client side");
+      //   });
+      // });
+
+      // socket.on("from_server", () => {
+      //   let div = document.getElementById("from_server");
+      //   let p = document.createElement("p");
+      //   p.textContent = "Socket is running in your chat application";
+      //   div.appendChild(p);
+      // });
+
+      let input = document.getElementById("chatBox");
+      let btn = document.getElementById("send");
+      let msgList = document.getElementById("msgList");
+
+      socket.emit("join_room", { roomId: "<%=roomId%>" });
+
+      btn.addEventListener("click", () => {
+        socket.emit("new_msg", {
+          msg: "<%=username%> -  " + input.value,
+          roomId: "<%=roomId%>",
+        });
+        input.value = "";
+      });
+
+      socket.on("msg-rcvd", (data) => {
+        console.log(data);
+
+        let li = document.createElement("li");
+        li.textContent = data.msg;
+        msgList.appendChild(li);
+      });
+    </script>
+  </body>
+</html>
